@@ -1,7 +1,7 @@
- const images = [
-    "assets/images/Pilates1.jpg",
-    "assets/images/Pilates2.jpg",
-    "assets/images/Pilates3.jpg"
+const images = [
+    "assets/images/pilates1.jpg",
+    "assets/images/pilates2.jpg",
+    "assets/images/pilates3.jpg"
 ];
 
 let currentImage = 0;
@@ -11,7 +11,11 @@ const sliderImage = document.getElementById("slider-image");
 const nextBtn = document.querySelector(".next");
 const prevBtn = document.querySelector(".prev");
 
-nextBtn.addEventListener("click", () => {
+function updateSlider(){
+    sliderImage.src = images[currentImage];
+}
+
+nextBtn.addEventListener("click", function(){
 
     currentImage++;
 
@@ -19,11 +23,11 @@ nextBtn.addEventListener("click", () => {
         currentImage = 0;
     }
 
-    sliderImage.src = images[currentImage];
+    updateSlider();
 
 });
 
-prevBtn.addEventListener("click", () => {
+prevBtn.addEventListener("click", function(){
 
     currentImage--;
 
@@ -31,7 +35,7 @@ prevBtn.addEventListener("click", () => {
         currentImage = images.length - 1;
     }
 
-    sliderImage.src = images[currentImage];
+    updateSlider();
 
 });
 
